@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "dl-protect revealer",
+  "version": "1.0",
+  "description": "Récupère les liens cachés derrière dl-protect.link et les collecte dans une liste copiable.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://dl-protect.link/*",
+        "https://dl-protect.net/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Liens dl-protect"
+  }
+}
